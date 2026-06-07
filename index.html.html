@@ -1,0 +1,802 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Zainab Fatima — Freelance Full Stack Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=JetBrains+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Bebas+Neue&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#07090c;
+  --bg2:#0d1117;
+  --bg3:#13191f;
+  --card:#0e1822;
+  --border:rgba(255,255,255,0.09);
+  --border2:rgba(0,229,255,0.25);
+  --teal:#00e5ff;
+  --teal2:#40e0d0;
+  --green:#57ff6e;
+  --text:#e8f5f7;
+  --text2:#7a9ba6;
+  --text3:#3d5a63;
+  --mono:'JetBrains Mono',monospace;
+}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--text);
+  font-family:'Space Grotesk',sans-serif;
+  font-size:16px;
+  line-height:1.6;
+  overflow-x:hidden;
+}
+
+/* NOISE OVERLAY */
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:0;
+  opacity:0.5;
+}
+
+/* GRID BG */
+body::after{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:linear-gradient(rgba(0,188,212,0.03) 1px,transparent 1px),linear-gradient(90deg,rgba(0,188,212,0.03) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  z-index:0;
+}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;
+  padding:18px 5%;
+  display:flex;justify-content:space-between;align-items:center;
+  z-index:100;
+  backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--border);
+  background:rgba(7,9,12,0.8);
+}
+.nav-logo{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:800;font-size:1.2rem;
+  color:var(--teal);letter-spacing:-0.5px;
+}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{
+  color:var(--text2);text-decoration:none;
+  font-size:.85rem;letter-spacing:.5px;
+  font-family:var(--mono);
+  transition:color .2s;
+}
+.nav-links a:hover{color:var(--teal)}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 5% 80px;
+  position:relative;z-index:1;
+}
+.hero-inner{max-width:900px}
+.hero-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:20px;
+  background:rgba(0,188,212,0.08);
+  border:1px solid rgba(0,188,212,0.2);
+  color:var(--teal2);
+  font-family:var(--mono);font-size:.75rem;
+  margin-bottom:28px;
+  animation:fadeUp .6s ease forwards;
+}
+.hero-tag::before{
+  content:'';width:7px;height:7px;border-radius:50%;
+  background:var(--teal);
+  animation:pulse 2s ease-in-out infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:.4;transform:scale(.7)}}
+
+.hero h1{
+  font-family:'Bebas Neue',cursive;
+  font-size:clamp(4rem,9vw,8rem);
+  font-weight:400;
+  line-height:1.0;
+  letter-spacing:4px;
+  animation:fadeUp .7s .1s ease both;
+}
+.hero h1 span{
+  display:block;
+  background:linear-gradient(135deg,var(--teal),var(--green));
+  -webkit-background-clip:text;
+  -webkit-text-fill-color:transparent;
+}
+.hero-desc{
+  margin-top:24px;
+  color:var(--text2);
+  font-size:1.05rem;
+  max-width:540px;
+  line-height:1.75;
+  animation:fadeUp .7s .2s ease both;
+}
+.hero-cta{
+  display:flex;gap:14px;flex-wrap:wrap;
+  margin-top:36px;
+  animation:fadeUp .7s .3s ease both;
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--teal),var(--green));
+  color:#07090c;padding:13px 28px;border-radius:8px;
+  font-weight:600;font-size:.9rem;text-decoration:none;
+  font-family:'Space Grotesk',sans-serif;letter-spacing:.3px;
+  transition:transform .2s,filter .2s;
+  border:none;cursor:pointer;
+}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn-ghost{
+  background:transparent;color:var(--text2);
+  padding:13px 28px;border-radius:8px;
+  border:1px solid var(--border2);
+  font-size:.9rem;text-decoration:none;
+  font-family:'Space Grotesk',sans-serif;
+  transition:all .2s;
+}
+.btn-ghost:hover{color:var(--teal);border-color:var(--teal)}
+
+/* GLOW ORB */
+.orb{
+  position:absolute;
+  border-radius:50%;
+  filter:blur(100px);
+  pointer-events:none;
+  z-index:0;
+}
+.orb-1{width:500px;height:500px;background:rgba(0,188,212,0.06);top:-100px;right:-100px;animation:orbFloat 8s ease-in-out infinite}
+.orb-2{width:300px;height:300px;background:rgba(76,175,80,0.05);bottom:0;left:10%;animation:orbFloat 10s 2s ease-in-out infinite reverse}
+@keyframes orbFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(20px,-20px)}}
+
+/* SECTION COMMON */
+section{padding:100px 5%;position:relative;z-index:1}
+.section-label{
+  font-family:var(--mono);font-size:.75rem;
+  color:var(--teal);letter-spacing:2px;text-transform:uppercase;
+  margin-bottom:12px;
+}
+.section-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:clamp(2rem,4vw,3rem);
+  font-weight:800;letter-spacing:-1px;
+  color:var(--text);margin-bottom:48px;
+}
+.section-title span{color:var(--teal)}
+
+/* ABOUT */
+.about-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:60px;align-items:center;
+}
+@media(max-width:768px){.about-grid{grid-template-columns:1fr}}
+.about-text p{
+  color:var(--text2);line-height:1.85;
+  margin-bottom:16px;font-size:.97rem;
+}
+.about-text p strong{color:var(--teal2)}
+.stats-row{
+  display:flex;gap:32px;margin-top:32px;flex-wrap:wrap;
+}
+.stat{
+  display:flex;flex-direction:column;
+}
+.stat-num{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2rem;font-weight:800;color:var(--teal);
+}
+.stat-label{color:var(--text3);font-size:.8rem;font-family:var(--mono)}
+
+.about-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:32px;
+  position:relative;
+  overflow:hidden;
+}
+.about-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--green));
+}
+.about-code{
+  font-family:var(--mono);font-size:.82rem;
+  color:var(--text2);line-height:2;
+}
+.code-key{color:var(--teal2)}
+.code-val{color:#a5d6a7}
+.code-str{color:#ef9a9a}
+.code-num{color:#ffe082}
+
+/* SKILLS */
+.skills-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+}
+.skill-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:16px;
+  padding:24px;
+  transition:border-color .3s,transform .3s;
+}
+.skill-card:hover{border-color:var(--border2);transform:translateY(-4px)}
+.skill-icon{font-size:28px;margin-bottom:14px}
+.skill-name{
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;font-size:1rem;
+  margin-bottom:6px;color:var(--text);
+}
+.skill-desc{font-size:.82rem;color:var(--text3);line-height:1.6;margin-bottom:16px}
+.skill-tags{display:flex;flex-wrap:wrap;gap:6px}
+.skill-tag{
+  padding:3px 10px;border-radius:20px;
+  font-size:.72rem;font-family:var(--mono);
+  background:rgba(0,188,212,0.08);
+  color:var(--teal);
+  border:1px solid rgba(0,188,212,0.15);
+}
+
+/* PROJECTS */
+.projects-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+  gap:24px;
+}
+.project-card{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:20px;
+  padding:28px;
+  position:relative;overflow:hidden;
+  transition:all .3s;
+  text-decoration:none;color:inherit;
+  display:block;
+}
+.project-card:hover{border-color:var(--border2);transform:translateY(-5px)}
+.project-card.featured{
+  grid-column:1/-1;
+  display:grid;grid-template-columns:1fr 1fr;gap:32px;
+}
+@media(max-width:768px){.project-card.featured{grid-template-columns:1fr}}
+.project-badge{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:4px 12px;border-radius:20px;
+  font-size:.7rem;font-family:var(--mono);
+  background:rgba(76,175,80,0.1);
+  color:var(--green);border:1px solid rgba(76,175,80,0.2);
+  margin-bottom:16px;
+}
+.project-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:1.4rem;font-weight:800;
+  color:var(--text);margin-bottom:10px;
+  letter-spacing:-0.5px;
+}
+.project-desc{
+  color:var(--text2);font-size:.88rem;
+  line-height:1.7;margin-bottom:20px;
+}
+.project-stack{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:20px}
+.project-tech{
+  padding:3px 10px;border-radius:6px;
+  font-size:.72rem;font-family:var(--mono);
+  background:var(--bg3);
+  color:var(--text2);
+  border:1px solid var(--border);
+}
+.project-link{
+  display:inline-flex;align-items:center;gap:6px;
+  color:var(--teal);font-size:.84rem;font-weight:500;
+  text-decoration:none;
+  font-family:'Space Grotesk',sans-serif;
+}
+.project-link:hover{text-decoration:underline}
+.project-visual{
+  background:linear-gradient(135deg,rgba(0,188,212,0.08),rgba(76,175,80,0.05));
+  border-radius:14px;
+  border:1px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  min-height:160px;
+  font-size:4rem;
+  flex-direction:column;gap:12px;
+}
+.project-visual-title{
+  font-family:'Space Grotesk',sans-serif;font-size:1.1rem;
+  font-weight:700;color:var(--teal2);
+}
+
+/* LEARNING */
+.learning-list{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
+  gap:16px;
+}
+.learn-item{
+  background:var(--card);
+  border:1px solid var(--border);
+  border-radius:14px;
+  padding:20px;
+  display:flex;gap:14px;align-items:flex-start;
+}
+.learn-icon{
+  width:36px;height:36px;border-radius:10px;
+  background:rgba(0,188,212,0.1);
+  display:flex;align-items:center;justify-content:center;
+  font-size:18px;flex-shrink:0;
+  border:1px solid rgba(0,188,212,0.2);
+}
+.learn-title{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:.9rem;margin-bottom:4px}
+.learn-desc{font-size:.8rem;color:var(--text3);line-height:1.5}
+
+/* CONTACT */
+.contact-card{
+  max-width:600px;margin:0 auto;text-align:center;
+  background:var(--card);border:1px solid var(--border);
+  border-radius:24px;padding:48px 40px;
+  position:relative;overflow:hidden;
+}
+.contact-card::before{
+  content:'';position:absolute;
+  top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,var(--teal),var(--green),var(--teal));
+  background-size:200%;
+  animation:shimmer 3s linear infinite;
+}
+@keyframes shimmer{0%{background-position:-200%}100%{background-position:200%}}
+.contact-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:2rem;font-weight:800;
+  letter-spacing:-1px;margin-bottom:12px;
+}
+.contact-desc{color:var(--text2);margin-bottom:28px;font-size:.95rem}
+.contact-links{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.contact-link{
+  display:flex;align-items:center;gap:8px;
+  padding:11px 22px;border-radius:8px;
+  background:var(--bg2);border:1px solid var(--border);
+  color:var(--text2);text-decoration:none;
+  font-size:.85rem;font-family:var(--mono);
+  transition:all .2s;
+}
+.contact-link:hover{border-color:var(--teal);color:var(--teal)}
+
+/* FOOTER */
+footer{
+  text-align:center;padding:32px 5%;
+  border-top:1px solid var(--border);
+  color:var(--text3);font-size:.82rem;
+  font-family:var(--mono);
+  position:relative;z-index:1;
+}
+footer span{color:var(--teal)}
+
+/* ANIMATIONS */
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(24px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.reveal{opacity:0;transform:translateY(20px);transition:opacity .6s ease,transform .6s ease}
+.reveal.visible{opacity:1;transform:none}
+
+/* MOBILE NAV */
+@media(max-width:600px){
+  .nav-links{display:none}
+  .hero h1{letter-spacing:-1px}
+}
+
+/* CURSOR GLOW */
+.cursor-glow{
+  position:fixed;width:400px;height:400px;
+  background:radial-gradient(circle,rgba(0,229,255,0.07) 0%,transparent 70%);
+  border-radius:50%;pointer-events:none;
+  z-index:0;transform:translate(-50%,-50%);
+  transition:left .08s ease-out, top .08s ease-out;
+}
+
+/* HERO POLISH */
+.hero h1 span {
+  font-family:'Space Grotesk',sans-serif;
+  font-weight:700;
+  font-size:0.55em;
+  letter-spacing:2px;
+}
+
+/* Glowing name underline */
+.hero h1 span::after {
+  content:'';
+  display:block;
+  height:3px;
+  width:100%;
+  background:linear-gradient(90deg, var(--teal), var(--green), transparent);
+  border-radius:2px;
+  margin-top:4px;
+  opacity:0.7;
+}
+
+/* Better hero tag */
+.hero-tag {
+  background: rgba(0,229,255,0.06);
+  border:1px solid rgba(0,229,255,0.18);
+}
+
+/* Section label style upgrade */
+.section-label {
+  display:inline-flex;
+  align-items:center;
+  gap:10px;
+}
+.section-label::before {
+  content:'▹';
+  color:var(--teal);
+}
+
+/* About card upgrade */
+.about-card {
+  background: linear-gradient(135deg, #0e1822 0%, #0a131c 100%);
+}
+
+/* Project card hover glow */
+.project-card:hover {
+  box-shadow: 0 0 40px rgba(0,229,255,0.06), 0 20px 60px rgba(0,0,0,0.5);
+}
+.project-card.featured:hover {
+  box-shadow: 0 0 60px rgba(0,229,255,0.08), 0 30px 80px rgba(0,0,0,0.5);
+}
+
+/* Skill card hover glow */
+.skill-card:hover {
+  box-shadow: 0 0 30px rgba(0,229,255,0.06);
+}
+
+/* Contact card glow */
+.contact-card {
+  background: linear-gradient(135deg, #0e1822 0%, #0a131c 100%);
+  box-shadow: 0 40px 100px rgba(0,0,0,0.4), 0 0 60px rgba(0,229,255,0.04);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 2px; opacity: 0.5; }
+
+/* Smooth transition for all interactive elements */
+a, button { transition: all .2s ease; }
+
+/* Nav logo glow on hover */
+.nav-logo:hover { text-shadow: 0 0 20px rgba(0,229,255,0.5); }
+</style>
+</head>
+<body>
+
+<div class="cursor-glow" id="cursor"></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">ZF.</div>
+  <ul class="nav-links">
+    <li><a href="#about">about</a></li>
+    <li><a href="#skills">skills</a></li>
+    <li><a href="#projects">projects</a></li>
+    <li><a href="#contact">contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div class="hero-inner">
+    <div class="hero-tag">
+      🚀 Freelance Developer · Lahore, Pakistan
+    </div>
+    <h1>
+      Zainab<br>
+      <span>Fatima.</span>
+    </h1>
+    <p class="hero-desc">
+      Full-stack developer & cybersecurity enthusiast. I build AI-powered web apps, explore network security, and turn complex ideas into elegant digital experiences.
+    </p>
+    <div class="hero-cta">
+      <a href="#projects" class="btn-primary">View Projects →</a>
+      <a href="#contact" class="btn-ghost">Get in Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-label">// about me</div>
+  <h2 class="section-title">Who I <span>Am</span></h2>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Hey! I'm <strong>Zainab Fatima</strong>, a Freelance Full Stack Developer passionate about building things that actually matter. I love the intersection of <strong>AI, web development, and cybersecurity</strong>.</p>
+      <p>From building full-stack apps with React and Node.js to diving into networking fundamentals and security concepts — I'm always learning, always building. My latest project, <strong>Vocabix AI</strong>, is a production-deployed AI dictionary app using Google Gemini.</p>
+      <p>When I'm not coding, I'm exploring cybersecurity concepts, contributing to open source, or sharing my journey on LinkedIn.</p>
+      <div class="stats-row">
+        <div class="stat"><span class="stat-num">3+</span><span class="stat-label">projects deployed</span></div>
+        <div class="stat"><span class="stat-num">100%</span><span class="stat-label">remote friendly</span></div>
+        <div class="stat"><span class="stat-num">✓</span><span class="stat-label">open to hire</span></div>
+      </div>
+    </div>
+    <div class="about-card">
+      <div class="about-code">
+        <div><span class="code-key">const</span> <span style="color:#e0e0e0">developer</span> = {</div>
+        <div style="padding-left:20px"><span class="code-key">name:</span> <span class="code-str">"Zainab Fatima"</span>,</div>
+        <div style="padding-left:20px"><span class="code-key">role:</span> <span class="code-str">"Full-stack Developer"</span>,</div>
+        <div style="padding-left:20px"><span class="code-key">role:</span> <span class="code-str">"Freelance Developer"</span>,</div>
+        <div style="padding-left:20px"><span class="code-key">location:</span> <span class="code-str">"Lahore, Pakistan 🇵🇰"</span>,</div>
+        <div style="padding-left:20px"><span class="code-key">learning:</span> [<span class="code-str">"Cybersecurity"</span>, <span class="code-str">"Networking"</span>],</div>
+        <div style="padding-left:20px"><span class="code-key">coffee:</span> <span class="code-num">Infinity</span>,</div>
+        <div style="padding-left:20px"><span class="code-key">openToWork:</span> <span style="color:#80cbc4">true</span></div>
+        <div>};</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills" style="background:var(--bg2)">
+  <div class="section-label">// what i know</div>
+  <h2 class="section-title">My <span>Skills</span></h2>
+  <div class="skills-grid">
+    <div class="skill-card reveal">
+      <div class="skill-icon">⚛️</div>
+      <div class="skill-name">Frontend Development</div>
+      <div class="skill-desc">Building responsive, mobile-first UIs with modern React. PWA development and component-driven architecture.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">React.js</span>
+        <span class="skill-tag">HTML/CSS</span>
+        <span class="skill-tag">Vite</span>
+        <span class="skill-tag">PWA</span>
+        <span class="skill-tag">JavaScript</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🛠️</div>
+      <div class="skill-name">Backend Development</div>
+      <div class="skill-desc">REST API design with Node.js/Express. JWT authentication, PostgreSQL database design, middleware patterns.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Node.js</span>
+        <span class="skill-tag">Express.js</span>
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">JWT</span>
+        <span class="skill-tag">REST API</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🤖</div>
+      <div class="skill-name">AI Integration</div>
+      <div class="skill-desc">Integrating Large Language Models into production apps. Prompt engineering and AI response handling.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Google Gemini</span>
+        <span class="skill-tag">Prompt Eng.</span>
+        <span class="skill-tag">AI APIs</span>
+        <span class="skill-tag">LLMs</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🔐</div>
+      <div class="skill-name">Cybersecurity (Learning)</div>
+      <div class="skill-desc">Actively studying networking fundamentals, CIA Triad, common attack vectors, and Linux security commands.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Networking</span>
+        <span class="skill-tag">OSI Model</span>
+        <span class="skill-tag">TCP/IP</span>
+        <span class="skill-tag">Linux</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">☁️</div>
+      <div class="skill-name">Deployment & DevOps</div>
+      <div class="skill-desc">Full CI/CD pipeline setup — GitHub → Railway (backend) → Vercel (frontend). Environment management.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">Railway</span>
+        <span class="skill-tag">Vercel</span>
+        <span class="skill-tag">GitHub</span>
+        <span class="skill-tag">Git</span>
+        <span class="skill-tag">CI/CD</span>
+      </div>
+    </div>
+    <div class="skill-card reveal">
+      <div class="skill-icon">🗄️</div>
+      <div class="skill-name">Database Design</div>
+      <div class="skill-desc">Relational database design with PostgreSQL. Schema design, query optimization, and pgAdmin management.</div>
+      <div class="skill-tags">
+        <span class="skill-tag">PostgreSQL</span>
+        <span class="skill-tag">SQL</span>
+        <span class="skill-tag">pgAdmin</span>
+        <span class="skill-tag">Schema Design</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">// what i've built</div>
+  <h2 class="section-title">Featured <span>Projects</span></h2>
+  <div class="projects-grid">
+
+    <!-- FEATURED: Vocabix AI -->
+    <div class="project-card featured reveal">
+      <div>
+        <div class="project-badge">🚀 Live & Deployed</div>
+        <div class="project-title">Vocabix AI</div>
+        <div class="project-desc">A full-stack AI-powered dictionary and vocabulary learning app. Features Google Gemini AI explanations at 3 difficulty levels, mood-based word discovery, XP gamification system, vocabulary quizzes, Urdu translation, and PWA support for mobile installation.</div>
+        <div class="project-stack">
+          <span class="project-tech">React.js</span>
+          <span class="project-tech">Node.js</span>
+          <span class="project-tech">PostgreSQL</span>
+          <span class="project-tech">Google Gemini AI</span>
+          <span class="project-tech">JWT Auth</span>
+          <span class="project-tech">PWA</span>
+          <span class="project-tech">Railway</span>
+          <span class="project-tech">Vercel</span>
+        </div>
+        <div style="display:flex;gap:16px;flex-wrap:wrap">
+          <a href="https://vocabix-ai.vercel.app" target="_blank" class="project-link">🌐 Live Demo →</a>
+          <a href="https://github.com/zainab-tec873/vocabix-ai" target="_blank" class="project-link">📂 GitHub →</a>
+        </div>
+      </div>
+      <div class="project-visual">
+        <span>📖</span>
+        <span class="project-visual-title">Vocabix AI</span>
+        <span style="font-size:.75rem;color:var(--text3);font-family:var(--mono)">vocabix-ai.vercel.app</span>
+      </div>
+    </div>
+
+    <!-- Project 2 -->
+    <div class="project-card reveal">
+      <div class="project-badge" style="background:rgba(0,188,212,0.1);color:var(--teal);border-color:rgba(0,188,212,0.2)">🔐 Security</div>
+      <div class="project-title">Network Scanner</div>
+      <div class="project-desc">A basic network scanning tool built while learning cybersecurity fundamentals. Identifies open ports, active hosts, and basic service detection.</div>
+      <div class="project-stack">
+        <span class="project-tech">Python</span>
+        <span class="project-tech">Networking</span>
+        <span class="project-tech">Sockets</span>
+        <span class="project-tech">Linux</span>
+      </div>
+      <a href="https://github.com/zainab-tec873" target="_blank" class="project-link">📂 GitHub →</a>
+    </div>
+
+    <!-- Project 3 -->
+    <div class="project-card reveal">
+      <div class="project-badge" style="background:rgba(124,106,247,0.1);color:#a78bfa;border-color:rgba(124,106,247,0.25)">🌐 Portfolio</div>
+      <div class="project-title">Developer Portfolio</div>
+      <div class="project-desc">A sleek, fully responsive personal portfolio website with dark theme, smooth animations, and scroll reveals. Showcases my projects, skills, and journey as a CS student and developer.</div>
+      <div class="project-stack">
+        <span class="project-tech">HTML5</span>
+        <span class="project-tech">CSS3</span>
+        <span class="project-tech">JavaScript</span>
+        <span class="project-tech">Animations</span>
+      </div>
+      <a href="https://github.com/zainab-tec873/zainab-fatima-" target="_blank" class="project-link">📂 GitHub →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CURRENTLY LEARNING -->
+<section style="background:var(--bg2)">
+  <div class="section-label">// always growing</div>
+  <h2 class="section-title">Currently <span>Learning</span></h2>
+  <div class="learning-list">
+    <div class="learn-item reveal">
+      <div class="learn-icon">🌐</div>
+      <div>
+        <div class="learn-title">Networking Fundamentals</div>
+        <div class="learn-desc">OSI model, TCP/IP, DNS, HTTP/HTTPS, subnetting, routing protocols</div>
+      </div>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-icon">🛡️</div>
+      <div>
+        <div class="learn-title">Cybersecurity Basics</div>
+        <div class="learn-desc">CIA Triad, common attack vectors, phishing, MITM, DoS attacks</div>
+      </div>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-icon">🐧</div>
+      <div>
+        <div class="learn-title">Linux for Security</div>
+        <div class="learn-desc">Terminal commands, file permissions, process management, networking tools</div>
+      </div>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-icon">🔒</div>
+      <div>
+        <div class="learn-title">Ethical Hacking</div>
+        <div class="learn-desc">Penetration testing concepts, vulnerability assessment, security tools</div>
+      </div>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-icon">📊</div>
+      <div>
+        <div class="learn-title">Data Structures & Algorithms</div>
+        <div class="learn-desc">Problem solving, competitive programming, algorithmic thinking</div>
+      </div>
+    </div>
+    <div class="learn-item reveal">
+      <div class="learn-icon">☁️</div>
+      <div>
+        <div class="learn-title">Cloud & DevOps</div>
+        <div class="learn-desc">Docker basics, CI/CD pipelines, cloud deployment strategies</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="contact-card reveal">
+    <div class="section-label" style="text-align:center">// let's connect</div>
+    <div class="contact-title">Get In Touch</div>
+    <div class="contact-desc">I'm open to internship opportunities, collaborations, and interesting projects. Let's build something awesome together!</div>
+    <div class="contact-links">
+      <a href="https://github.com/zainab-tec873" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 0C5.37 0 0 5.37 0 12c0 5.31 3.435 9.795 8.205 11.385.6.105.825-.255.825-.57 0-.285-.015-1.23-.015-2.235-3.015.555-3.795-.735-4.035-1.41-.135-.345-.72-1.41-1.23-1.695-.42-.225-1.02-.78-.015-.795.945-.015 1.62.87 1.845 1.23 1.08 1.815 2.805 1.305 3.495.99.105-.78.42-1.305.765-1.605-2.67-.3-5.46-1.335-5.46-5.925 0-1.305.465-2.385 1.23-3.225-.12-.3-.54-1.53.12-3.18 0 0 1.005-.315 3.3 1.23.96-.27 1.98-.405 3-.405s2.04.135 3 .405c2.295-1.56 3.3-1.23 3.3-1.23.66 1.65.24 2.88.12 3.18.765.84 1.23 1.905 1.23 3.225 0 4.605-2.805 5.625-5.475 5.925.435.375.81 1.095.81 2.22 0 1.605-.015 2.895-.015 3.3 0 .315.225.69.825.57A12.02 12.02 0 0024 12c0-6.63-5.37-12-12-12z"/></svg>
+        GitHub
+      </a>
+      <a href="https://www.linkedin.com/in/zainab-fatima-bb8b56413" target="_blank" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        LinkedIn
+      </a>
+      <a href="mailto:zf329291@gmail.com" class="contact-link">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m2 7 10 7 10-7"/></svg>
+        zf329291@gmail.com
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Designed & Built by <span>Zainab Fatima</span> · 2026 · Lahore, Pakistan</p>
+  <p style="margin-top:6px">Made with ☕ and too many console.log() calls</p>
+</footer>
+
+<script>
+// CURSOR GLOW
+const cursor = document.getElementById('cursor');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+});
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver(entries => {
+  entries.forEach((entry, i) => {
+    if (entry.isIntersecting) {
+      setTimeout(() => entry.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    document.querySelector(a.getAttribute('href'))?.scrollIntoView({ behavior: 'smooth' });
+  });
+});
+</script>
+</body>
+</html>
